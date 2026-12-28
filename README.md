@@ -50,7 +50,13 @@ Merge this into `.cursor/mcp.json`.
 
 ## AgentUI Pro
 
-Planned one-time pricing is **$69 Early Bird** and **$149 Regular**. Checkout is not open yet. The primitives, examples, public registry and MCP server in this repository are free under the [MIT license](LICENSE).
+[Buy AgentUI Pro on Whop](https://whop.com/agentui/agentui-pro/) · **$69 Early Bird** or **$149 Regular**, paid once.
+
+Pro adds Approval Inbox, a React component for filtering pending actions by risk, reviewing evidence and sending decisions to your API. It requires notes for rejections and high-risk approvals, prevents duplicate submissions and lets reviewers retry failed requests.
+
+After checkout, open Software in Whop to find your license key. [Download the component](https://agentui.jiree.workers.dev/pro) or [install from the private registry](docs/private-registry-license.md).
+
+The primitives, examples, public registry and MCP server in this repository are free under the [MIT license](LICENSE).
 
 ## Develop locally
 

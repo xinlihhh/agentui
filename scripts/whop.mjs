@@ -14,8 +14,7 @@ export async function authorize(key, env) {
           Authorization: "Bearer " + env.WHOP_API_KEY,
           "Api-Version-Date": "2026-12-23",
         },
-        redirect: "error",
-        cache: "no-store",
+        redirect: "manual",
         signal: AbortSignal.timeout(5000),
       },
     );

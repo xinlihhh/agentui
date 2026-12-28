@@ -6,6 +6,6 @@
   "workers_dev": true,
   "preview_urls": false,
   "observability": { "enabled": false },
-  "assets": { "directory": "./dist" },
+  "assets": { "directory": "./dist", "binding": "ASSETS" },
   "build": { "command": "node scripts/bundle.mjs" },
 }

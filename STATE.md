@@ -8,5 +8,12 @@
 - Public checks passed. HTTP 200 for the demo, health and registry. Missing and invalid licenses returned 401 and 403.
 - MCP returned two tools and five items. The latest shadcn CLI installed five files and TypeScript passed.
 - shadcn.io confirmed “Message sent” once via https://www.shadcn.io/dashboard/contact on 2026-12-28. Human review pending.
-- Glama is pending GitHub Mobile authentication.
-- Whop has a separate AgentUI store. Both one-time prices are configured in the editor. Checkout and license fulfillment are unverified.
+- Whop store https://whop.com/agentui/ and https://whop.com/agentui/products/ list AgentUI Pro.
+- https://whop.com/agentui/agentui-pro/ returned HTTP 200 signed out. Early Bird $69 and Regular $149 both showed one-time purchase. The 20% discount is off.
+- Software is restricted to AgentUI Pro and links to https://agentui.jiree.workers.dev/pro for Approval Inbox.
+- Worker settings are in Wrangler secrets. Whop access is limited to Read members. An unknown license was rejected after integration.
+- Build, ten original tests and one private interaction test passed. The private source is excluded from Git.
+- No purchase, card, identity or payout setup. Live issuance, successful paid download and payout eligibility remain unverified. Spend $0.
+- Glama was not submitted. GitHub Mobile verification timed out at https://github.com/sessions/two-factor/mobile.
+- Next step for the owner is to approve GitHub Mobile when resuming Add Server at https://glama.ai/mcp/servers.
+- Checks and submission details are in [the launch report](docs/launch-report.md).

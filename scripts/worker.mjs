@@ -62,6 +62,7 @@ export default {
       }
     }
     if (req.method !== "GET") return new Response(null, { status: 405 });
+    if (path === "/pro") return env.ASSETS.fetch(req);
     if (path === "/health") return Response.json({ ok: true });
     if (path === "/registry.json" || path === "/r/registry.json")
       return Response.json(registry);

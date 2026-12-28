@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Install Approval Inbox · AgentUI Pro</title>
+<style>body{max-width:680px;margin:8vh auto;padding:0 24px;color:#202536;font:17px/1.6 system-ui}a{color:#4437bc}pre{overflow:auto;padding:20px;border-radius:12px;background:#15172a;color:#fafafa;font-size:14px}h1{line-height:1.1}button{padding:12px 18px;background:#4338ca;color:white;border:none;border-radius:8px;cursor:pointer}input{font:inherit;padding:8px;border:1px solid #94a3b8;border-radius:8px;max-width:90%}form{display:flex;flex-wrap:wrap;gap:12px}</style>
+<main><a href="/">AgentUI</a> / Pro
+<h1>Approval Inbox</h1>
+<p>Review pending actions by agent and risk, inspect evidence, and record decisions through your own API. High-risk approvals and rejections require a reason.</p>
+<h2>Download the React component</h2>
+<p>Find your license key in Whop under Software. This page sends the key to the registry for verification and does not save it.</p>
+<form><input type="password" aria-label="Whop license key" placeholder="Whop license key" autocomplete="off" required><button>Download .tsx</button></form>
+<p role="status"></p>
+<p>Place the file in your React project's components folder. Use TypeScript and Tailwind CSS v4. Pass a unique, immutable ID for each request. Your server must authorize decisions and reject stale requests.</p>
+<pre>import ApprovalInbox from "@/components/approval-inbox"
+
+&lt;ApprovalInbox
+  requests={pendingActions}
+  onDecision={async (decision) =&gt; {
+    const res = await fetch("/api/decisions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(decision)
+    })
+    if (!res.ok) throw new Error("Decision failed")
+  }}
+/&gt;</pre>
+<p>For an existing shadcn project, see the <a href="https://github.com/xinlihhh/agentui/blob/main/docs/private-registry-license.md">registry instructions</a>.</p></main>
+<script>
+const form=document.querySelector("form"),statusEl=document.querySelector('[role=status]');
+form.onsubmit=async event=>{
+event.preventDefault();
+const field=form.querySelector("input"),key=field.value.trim();
+field.value="";
+statusEl.textContent="Checking license…";
+try{
+const res=await fetch("/r/pro/approval-inbox.json",{headers:{"X-License-Key":key},cache:"no-store",redirect:"error"});
+if([401,403].includes(res.status)){statusEl.textContent="Check your license key and product in Whop.";return}
+if(!res.ok)throw Error();
+const file=(await res.json()).files[0];
+const a=document.createElement("a");
+a.download="approval-inbox.tsx";
+a.href=URL.createObjectURL(new Blob([file.content],{type:"text/plain"}));
+a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+statusEl.textContent="Download started.";
+}catch{statusEl.textContent="Verification is unavailable. Please try again later."}
+}
+</script></html>
