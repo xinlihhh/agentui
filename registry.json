@@ -1,0 +1,67 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "agentui",
+  "homepage": "https://agentui.jiree.workers.dev",
+  "items": [
+    {
+      "name": "agent-ui",
+      "type": "registry:ui",
+      "title": "Agent UI primitives",
+      "files": [
+        {
+          "path": "src/components/ui/agent-ui.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "agent-approval",
+      "type": "registry:block",
+      "title": "Action approvals",
+      "registryDependencies": ["https://agentui.jiree.workers.dev/r/agent-ui.json"],
+      "dependencies": ["lucide-react"],
+      "files": [
+        {
+          "path": "src/components/agent-approval.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "diff-review",
+      "type": "registry:block",
+      "title": "Diff review",
+      "registryDependencies": ["https://agentui.jiree.workers.dev/r/agent-ui.json"],
+      "files": [
+        {
+          "path": "src/components/diff-review.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cost-billing",
+      "type": "registry:block",
+      "title": "Cost & token billing",
+      "registryDependencies": ["https://agentui.jiree.workers.dev/r/agent-ui.json"],
+      "files": [
+        {
+          "path": "src/components/cost-billing.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "run-monitor",
+      "type": "registry:block",
+      "title": "Multi-agent run monitor",
+      "registryDependencies": ["https://agentui.jiree.workers.dev/r/agent-ui.json"],
+      "files": [
+        {
+          "path": "src/components/run-monitor.tsx",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}

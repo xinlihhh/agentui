@@ -1,0 +1,4 @@
+@import "tailwindcss" source("./");
+@theme {
+  --font-sans: "Inter Variable", sans-serif;
+}
