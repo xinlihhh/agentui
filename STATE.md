@@ -1,0 +1,12 @@
+# AgentUI launch
+- D1 started on 2026-12-28 when the free service went public.
+- MIT source https://github.com/xinlihhh/agentui
+- Demo https://agentui.jiree.workers.dev/
+- Registry https://agentui.jiree.workers.dev/registry.json
+- MCP https://agentui.jiree.workers.dev/mcp
+- Private endpoint https://agentui.jiree.workers.dev/r/pro/approval-inbox.json
+- Public checks passed. HTTP 200 for the demo, health and registry. Missing and invalid licenses returned 401 and 403.
+- MCP returned two tools and five items. The latest shadcn CLI installed five files and TypeScript passed.
+- shadcn.io confirmed “Message sent” once via https://www.shadcn.io/dashboard/contact on 2026-12-28. Human review pending.
+- Glama is pending GitHub Mobile authentication.
+- Whop has a separate AgentUI store. Both one-time prices are configured in the editor. Checkout and license fulfillment are unverified.
