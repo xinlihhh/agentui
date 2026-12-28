@@ -11,6 +11,17 @@ const reply = (data) => ({
 export default {
   async fetch(req, env) {
     const { origin, pathname: path } = new URL(req.url);
+    if (path === "/mcp/.well-known/glama.json" && req.method === "GET") {
+      return env.GLAMA_CLAIM
+        ? Response.json(
+            {
+              $schema: "https://glama.ai/mcp/schemas/connector.json",
+              claim: env.GLAMA_CLAIM,
+            },
+            { headers: { "Cache-Control": "no-store" } },
+          )
+        : new Response(null, { status: 404 });
+    }
     const registry = {
       ...template,
       homepage: origin,

@@ -14,6 +14,7 @@
 - Worker settings are in Wrangler secrets. Whop access is limited to Read members. An unknown license was rejected after integration.
 - Build, ten original tests and one private interaction test passed. The private source is excluded from Git.
 - No purchase, card, identity or payout setup. Live issuance, successful paid download and payout eligibility remain unverified. Spend $0.
-- Glama was not submitted. GitHub Mobile verification timed out at https://github.com/sessions/two-factor/mobile.
-- Next step for the owner is to approve GitHub Mobile when resuming Add Server at https://glama.ai/mcp/servers.
+- Glama approved and publicly listed the [AgentUI server](https://glama.ai/mcp/servers/xinlihhh/agentui) and [AgentUI connector](https://glama.ai/mcp/connectors/dev.workers.jiree.agentui/agent-ui) on 2026-12-28. Both returned HTTP 200 signed out.
+- Server ownership verified. Admin accepted a Dockerfile build test for `34403e2`. Status pending. Security, quality and search visibility remain unconfirmed.
+- Connector ownership verified via the Worker endpoint. Glama reports Healthy. Spend $0.
 - Checks and submission details are in [the launch report](docs/launch-report.md).

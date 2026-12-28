@@ -38,7 +38,10 @@ The CLI installed four pages and one shared file. TypeScript passed. The product
 ## Distribution
 
 - [Awesome shadcn/ui submission](https://www.shadcn.io/awesome/submit) directed us to the [contact form](https://www.shadcn.io/dashboard/contact). One English submission with the demo, registry and repository received “Message sent”. Human review is pending. No public receipt URL appeared.
-- [Glama Add Server](https://glama.ai/mcp/servers) requires sign-in. [GitHub Mobile verification](https://github.com/sessions/two-factor/mobile) timed out. No submission was sent. Resume from Glama when the account owner is available.
+- Glama approved both submissions on December 28, 2026. The [AgentUI server](https://glama.ai/mcp/servers/xinlihhh/agentui) and [AgentUI connector](https://glama.ai/mcp/connectors/dev.workers.jiree.agentui/agent-ui) each returned HTTP 200 without sign-in. Both listings are public. The free account incurred no charges.
+- **Server** — Glama marked the maintainer as verified and granted admin access. The [Dockerfile admin page](https://glama.ai/mcp/servers/xinlihhh/agentui/admin/dockerfile) accepted a Build test on `34403e2`. The test is pending. No release was created. Security and quality checks and inclusion in search results remain unconfirmed.
+- **Build configuration** — Glama generated the Dockerfile in its admin page using Node.js 26, `npm ci --omit=dev --ignore-scripts --no-audit --no-fund` and `node scripts/server.mjs --stdio`. The SDK test found both tools and checked install commands for all five items against the public registry. The default HTTP mode passed the shadcn install and TypeScript checks.
+- **Connector** — Glama displayed “Ownership verified” and “Healthy” for [AgentUI MCP](https://agentui.jiree.workers.dev/mcp). The Worker serves the endpoint verification response from a Wrangler secret with caching disabled. Verification covers only this endpoint. No DNS changes were made. After deployment, the live MCP returned two tools and five items, and the private item still returned 401 without a license.
 
 ## Whop and fulfillment
 
