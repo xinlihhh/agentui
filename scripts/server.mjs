@@ -2,14 +2,18 @@ import { readFileSync } from "node:fs";
 import { createMcpExpressApp } from "@modelcontextprotocol/sdk/server/express.js";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 import template from "../registry.json" with { type: "json" };
-const registry = JSON.parse(
-  JSON.stringify(template).replaceAll(
-    template.homepage,
-    "http://127.0.0.1:4381",
-  ),
-);
+const stdio = process.argv.includes("--stdio");
+const registry = stdio
+  ? template
+  : JSON.parse(
+      JSON.stringify(template).replaceAll(
+        template.homepage,
+        "http://127.0.0.1:4381",
+      ),
+    );
 const app = createMcpExpressApp();
 const catalog = registry.items.map(({ name, title }) => ({
   name,
@@ -34,7 +38,7 @@ app.get("/r/:name.json", (req, res) => {
 const reply = (data) => ({
   content: [{ type: "text", text: JSON.stringify(data) }],
 });
-app.post("/mcp", async (req, res) => {
+function createServer() {
   const mcp = new McpServer({ name: "agentui", version: "1.0.0" });
   mcp.registerTool(
     "list_components",
@@ -52,6 +56,10 @@ app.post("/mcp", async (req, res) => {
       return reply({ ...item, command: "npx shadcn@latest add " + item.url });
     },
   );
+  return mcp;
+}
+app.post("/mcp", async (req, res) => {
+  const mcp = createServer();
   const transport = new StreamableHTTPServerTransport({
     sessionIdGenerator: undefined,
     enableJsonResponse: true,
@@ -61,4 +69,6 @@ app.post("/mcp", async (req, res) => {
   await transport.handleRequest(req, res, req.body);
 });
 app.all("/mcp", (_, res) => res.sendStatus(405));
-app.listen(4381, "127.0.0.1", () => console.log(registry.homepage + "/mcp"));
+if (stdio) await createServer().connect(new StdioServerTransport());
+else
+  app.listen(4381, "127.0.0.1", () => console.log(registry.homepage + "/mcp"));
